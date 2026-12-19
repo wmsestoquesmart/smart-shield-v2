@@ -1,5 +1,5 @@
 // parte do destaque
-document.addEventListener("DOMContentLoaded", () => {
+aoCarregar(() => {
   const grid = document.querySelector(".featured-grid");
   if (!grid) return;
   const destaques = produtos.filter((produto) => produto.destaque);
@@ -9,12 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
   grid.innerHTML = destaques
     .map(
       (produto) => `
-        <a class="featured-card" href="./individual.html?id=${produto.id}">
-            <span class="badge ${produto.badgeClass}">${produto.badge}</span>
-            <img src="${produto.imagem}" alt="" loading="lazy">
-            <h3>${produto.nome}</h3>
+        <a class="featured-card" href="./individual.html?id=${encodeURIComponent(produto.id)}">
+            <span class="badge ${esc(produto.badgeClass)}">${esc(produto.badge)}</span>
+            <img src="${esc(produto.imagem)}" alt="" loading="lazy">
+            <h3>${esc(produto.nome)}</h3>
             <div class="description-wrapper">
-                <p>${produto.descricao}</p>
+                <p>${esc(produto.descricao)}</p>
             </div>
             <span class="featured-link">Ver produto <span aria-hidden="true">→</span></span>
         </a>
